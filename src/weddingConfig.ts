@@ -17,7 +17,7 @@ export const weddingConfig = {
   // ISO date string for the countdown timer
   weddingDate: '2026-12-11T17:00:00+05:30',
   weddingDateDisplay: 'December 11, 2026',
-  weddingLocation: 'Badaun, Uttar Pradesh, India',
+  weddingLocation: 'The Pearl Banquet,Badaun, Uttar Pradesh',
   hashtag: '#SumitiWedsSaurabh',
 
   envelope: {
@@ -29,7 +29,7 @@ export const weddingConfig = {
   hero: {
     intro: 'Together with their families',
     dateLabel: 'December 11, 2026',
-    locationLabel: 'Badaun, Uttar Pradesh, India',
+    locationLabel: 'The Pearl Banquet, Budaun, Uttar Pradesh',
   },
 
   story: [

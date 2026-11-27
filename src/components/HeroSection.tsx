@@ -36,15 +36,16 @@ export function HeroSection() {
           {hero.intro}
         </motion.p>
 
-        {/* bride name */}
+     
+      {/* groom name */}
         <motion.h1
           className="font-script text-7xl md:text-9xl text-burgundy leading-[0.85]"
           initial={reduced ? {} : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.5, duration: 1 }}
+          transition={{ delay: 1, duration: 1 }}
         >
-          {bride.name}
+          {groom.name}
         </motion.h1>
 
         {/* ampersand */}
@@ -62,18 +63,19 @@ export function HeroSection() {
             </span>
             <span className="h-px w-16 md:w-28 bg-gradient-to-l from-transparent to-gold/50" />
           </div>
+   {/* bride name */}
         </motion.div>
-
-        {/* groom name */}
-        <motion.h1
+            <motion.h1
           className="font-script text-7xl md:text-9xl text-burgundy leading-[0.85]"
           initial={reduced ? {} : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 1, duration: 1 }}
+          transition={{ delay: 0.5, duration: 1 }}
         >
-          {groom.name}
+          {bride.name}
         </motion.h1>
+
+      
 
         {/* date + location */}
         <motion.div

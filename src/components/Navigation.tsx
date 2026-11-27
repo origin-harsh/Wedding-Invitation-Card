@@ -37,7 +37,7 @@ export function Navigation() {
             className="flex items-center gap-2"
           >
             <span className="font-script text-2xl text-burgundy">
-              {bride.name} <span className="text-gold-400">&amp;</span> {groom.name}
+             {groom.name} <span className="text-gold-400">&amp;</span>  {bride.name}
             </span>
           </button>
 

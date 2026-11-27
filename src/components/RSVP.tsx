@@ -1,290 +1,178 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Check, Loader2, Heart } from 'lucide-react';
+
+import { motion } from 'framer-motion';
+import { Heart, Sparkles } from 'lucide-react';
 import { weddingConfig } from '@/weddingConfig';
-import { supabase } from '@/lib/supabase';
 import { FloralDivider, FloralCorner } from '@/components/FloralOrnaments';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 
-type FormState = {
-  guest_name: string;
-  phone: string;
-  attending: 'yes' | 'no' | 'maybe' | '';
-  guest_count: number;
-  message: string;
-};
-
-const initialState: FormState = {
-  guest_name: '',
-  phone: '',
-  attending: '',
-  guest_count: 1,
-  message: '',
-};
-
 export function RSVP() {
   const reduced = useReducedMotion();
-  const { rsvp } = weddingConfig;
-  const [form, setForm] = useState<FormState>(initialState);
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
-  const [errorMsg, setErrorMsg] = useState('');
 
-  const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
-    setForm((prev) => ({ ...prev, [key]: value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.guest_name.trim() || !form.attending) return;
-
-    setStatus('submitting');
-    setErrorMsg('');
-
-    const { error } = await supabase.from('rsvp_submissions').insert({
-      guest_name: form.guest_name.trim(),
-      phone: form.phone.trim() || null,
-      attending: form.attending,
-      guest_count: form.attending === 'yes' ? form.guest_count : 1,
-      message: form.message.trim() || null,
-    });
-
-    if (error) {
-      setStatus('error');
-      setErrorMsg('Something went wrong. Please try again.');
-    } else {
-      setStatus('success');
-    }
-  };
+  const bride = weddingConfig.bride.name;
+  const groom = weddingConfig.groom.name;
 
   return (
     <section
       id="rsvp"
-      className="relative py-24 md:py-32 px-6 overflow-hidden text-ivory"
+      className="relative py-24 md:py-32 px-5 sm:px-6 overflow-hidden text-ivory"
       style={{
-        background: 'linear-gradient(180deg, #672F3B 0%, #4E2230 60%, #3A1A25 100%)',
+        background:
+          'linear-gradient(180deg, #672F3B 0%, #4E2230 60%, #3A1A25 100%)',
       }}
     >
-      <FloralCorner className="absolute top-8 left-8 w-28 md:w-40 text-gold/20" />
-      <FloralCorner className="absolute bottom-8 right-8 w-28 md:w-40 text-gold/20 -scale-100" />
+      {/* Decorative floral corners */}
+      <FloralCorner className="absolute top-5 left-3 sm:top-8 sm:left-8 w-24 sm:w-32 md:w-40 text-gold/20" />
 
-      <div className="max-w-xl mx-auto relative z-10">
-        {/* header */}
-        <div className="text-center mb-12">
-          <p className="font-sans text-xs tracking-[0.4em] uppercase text-gold-300 mb-4">
-            Kindly Respond
-          </p>
-          <h2 className="font-display text-4xl md:text-6xl text-ivory mb-3">
-            {rsvp.title}
+      <FloralCorner className="absolute bottom-5 right-3 sm:bottom-8 sm:right-8 w-24 sm:w-32 md:w-40 text-gold/20 -scale-100" />
+
+      {/* Background decorative glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] rounded-full bg-rose-300/5 blur-3xl pointer-events-none" />
+
+      <div className="max-w-3xl mx-auto relative z-10">
+
+        {/* Section Heading */}
+        <motion.div
+          initial={reduced ? {} : { opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-12 md:mb-16"
+        >
+          <div className="flex justify-center items-center gap-3 mb-5">
+            <Sparkles className="w-4 h-4 text-gold-300" />
+
+            <p className="font-sans text-[10px] sm:text-xs tracking-[0.35em] uppercase text-gold-300">
+              A Message From Our Hearts
+            </p>
+
+            <Sparkles className="w-4 h-4 text-gold-300" />
+          </div>
+
+          <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-ivory mb-4">
+            A Note from the Couple
           </h2>
-          <p className="font-script text-2xl text-rose-200 mb-4">
-            {rsvp.subtitle}
+
+          <p className="font-script text-2xl sm:text-3xl text-rose-200">
+            With love, from both of us
           </p>
-          <FloralDivider className="w-64 mx-auto text-gold/40" />
-        </div>
 
-        <AnimatePresence mode="wait">
-          {status === 'success' ? (
+          <FloralDivider className="w-56 sm:w-64 mx-auto mt-6 text-gold/50" />
+        </motion.div>
+
+        {/* Letter Card */}
+        <motion.div
+          initial={reduced ? {} : { opacity: 0, y: 40, scale: 0.97 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 1, ease: 'easeOut' }}
+          className="relative max-w-2xl mx-auto"
+        >
+          {/* Outer golden border */}
+          <div className="absolute -inset-[1px] rounded-2xl bg-gradient-to-br from-gold-300/50 via-transparent to-gold-300/30 blur-[1px]" />
+
+          <div className="relative rounded-2xl border border-gold/30 bg-[#FFF9F0]/[0.06] backdrop-blur-md px-6 py-10 sm:px-10 sm:py-14 md:px-16 md:py-16 text-center shadow-2xl">
+
+            {/* Top Heart */}
             <motion.div
-              key="success"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="text-center py-12"
+              animate={reduced ? {} : { scale: [1, 1.12, 1] }}
+              transition={{
+                duration: 2.5,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              className="w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-8 rounded-full border border-gold/40 bg-gold/10 flex items-center justify-center"
             >
-              <motion.div
-                className="w-20 h-20 mx-auto mb-6 rounded-full bg-gold/20 flex items-center justify-center"
-                initial={reduced ? {} : { scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ type: 'spring', stiffness: 200, delay: 0.2 }}
-              >
-                <Check className="w-10 h-10 text-gold-300" />
-              </motion.div>
-              <p className="font-display text-2xl text-ivory mb-3">
-                {rsvp.successMessage}
-              </p>
-              <p className="font-script text-3xl text-rose-200 flex items-center justify-center gap-2">
-                <Heart className="w-5 h-5 fill-rose-200/50" />
-                {weddingConfig.bride.name} &amp; {weddingConfig.groom.name}
-                <Heart className="w-5 h-5 fill-rose-200/50" />
-              </p>
+              <Heart className="w-7 h-7 sm:w-8 sm:h-8 text-gold-300 fill-gold-300/20" />
             </motion.div>
-          ) : (
-            <motion.form
-              key="form"
-              onSubmit={handleSubmit}
-              className="space-y-6"
-              initial={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-            >
-              {/* name */}
-              <Field label="Full Name">
-                <input
-                  type="text"
-                  required
-                  value={form.guest_name}
-                  onChange={(e) => update('guest_name', e.target.value)}
-                  className="rsvp-input"
-                  placeholder="Your name"
-                />
-              </Field>
 
-              {/* phone */}
-              <Field label="Phone Number">
-                <input
-                  type="tel"
-                  value={form.phone}
-                  onChange={(e) => update('phone', e.target.value)}
-                  className="rsvp-input"
-                  placeholder="+91 98765 43210"
-                />
-              </Field>
+            {/* Letter Content */}
+            <div className="space-y-6">
 
-              {/* attending */}
-              <Field label="Will you attend?">
-                <div className="grid grid-cols-3 gap-3">
-                  {(['yes', 'maybe', 'no'] as const).map((opt) => (
-                    <button
-                      key={opt}
-                      type="button"
-                      onClick={() => update('attending', opt)}
-                      className={`rsvp-choice ${form.attending === opt ? 'rsvp-choice-active' : ''}`}
-                    >
-                      {opt === 'yes' ? 'Joyfully' : opt === 'maybe' ? 'Perhaps' : 'Regretfully'}
-                    </button>
-                  ))}
-                </div>
-              </Field>
+              <p className="font-script text-3xl sm:text-4xl text-gold-300">
+                Dear Family & Friends,
+              </p>
 
-              {/* guest count */}
-              {form.attending === 'yes' && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                >
-                  <Field label="Number of Guests">
-                    <div className="flex items-center gap-4">
-                      <button
-                        type="button"
-                        onClick={() => update('guest_count', Math.max(1, form.guest_count - 1))}
-                        className="rsvp-stepper"
-                        aria-label="Decrease guest count"
-                      >
-                        −
-                      </button>
-                      <span className="font-display text-3xl text-ivory tabular-nums w-12 text-center">
-                        {form.guest_count}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => update('guest_count', Math.min(rsvp.maxGuests, form.guest_count + 1))}
-                        className="rsvp-stepper"
-                        aria-label="Increase guest count"
-                      >
-                        +
-                      </button>
-                      <span className="font-sans text-xs text-ivory/50 ml-2">
-                        (max {rsvp.maxGuests})
-                      </span>
-                    </div>
-                  </Field>
-                </motion.div>
-              )}
+              <div className="w-12 h-px bg-gold/50 mx-auto" />
 
-              {/* message */}
-              <Field label="Personal Message">
-                <textarea
-                  value={form.message}
-                  onChange={(e) => update('message', e.target.value)}
-                  rows={3}
-                  className="rsvp-input resize-none"
-                  placeholder="Send your blessings or a note to the couple..."
-                />
-              </Field>
+              <p className="font-sans text-sm sm:text-base leading-8 sm:leading-9 text-ivory/85">
+                As we begin this beautiful new chapter of our lives,
+                our hearts are filled with happiness, gratitude,
+                and excitement.
+              </p>
 
-              {/* error */}
-              {status === 'error' && (
-                <p className="text-rose-200 text-sm text-center font-sans">{errorMsg}</p>
-              )}
+              <p className="font-sans text-sm sm:text-base leading-8 sm:leading-9 text-ivory/85">
+                We feel truly blessed to have wonderful people like you
+                in our lives. Your love, blessings, and presence have
+                always made our journey special.
+              </p>
 
-              {/* submit */}
-              <button
-                type="submit"
-                disabled={status === 'submitting' || !form.guest_name.trim() || !form.attending}
-                className="btn-gold w-full disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {status === 'submitting' ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    Sending...
-                  </>
-                ) : (
-                  'Send Your Reply'
-                )}
-              </button>
-            </motion.form>
-          )}
-        </AnimatePresence>
+              <p className="font-sans text-sm sm:text-base leading-8 sm:leading-9 text-ivory/85">
+                As we celebrate the beginning of our forever,
+                we would be delighted to have you by our side.
+                Your presence will make our special moments
+                even more memorable.
+              </p>
+
+              <p className="font-sans text-sm sm:text-base leading-8 sm:leading-9 text-ivory/85">
+                Thank you for being a part of our story.
+                We cannot wait to celebrate this beautiful occasion
+                with you!
+              </p>
+
+            </div>
+
+            {/* Closing */}
+            <div className="mt-10 pt-8 border-t border-gold/20">
+
+              <p className="font-script text-2xl sm:text-3xl text-rose-200 mb-5">
+                With all our love,
+              </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
+                <span className="font-display text-3xl sm:text-4xl md:text-5xl text-gold-300">
+                  {groom}
+                </span>
+
+                <Heart className="w-5 h-5 sm:w-6 sm:h-6 text-rose-300 fill-rose-300/40" />
+
+                <span className="font-display text-3xl sm:text-4xl md:text-5xl text-gold-300">
+                  {bride}
+                </span>
+              </div>
+
+              <p className="font-sans text-[10px] sm:text-xs tracking-[0.3em] uppercase text-ivory/50 mt-5">
+                Forever Begins Here
+              </p>
+
+            </div>
+
+          </div>
+        </motion.div>
+
+        {/* Bottom Message */}
+        <motion.div
+          initial={reduced ? {} : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="text-center mt-12 md:mt-16"
+        >
+          <FloralDivider className="w-48 sm:w-56 mx-auto text-gold/40 mb-6" />
+
+          <p className="font-script text-2xl sm:text-3xl text-rose-200">
+            Your blessings mean the world to us
+          </p>
+
+          <div className="flex justify-center items-center gap-2 mt-4">
+            <Heart className="w-3 h-3 text-gold-300 fill-gold-300/50" />
+            <span className="font-sans text-[9px] sm:text-[10px] tracking-[0.3em] uppercase text-ivory/40">
+              Made with Love
+            </span>
+            <Heart className="w-3 h-3 text-gold-300 fill-gold-300/50" />
+          </div>
+        </motion.div>
+
       </div>
-
-      <style>{`
-        .rsvp-input {
-          width: 100%;
-          background: rgba(255, 249, 240, 0.08);
-          border: 1px solid rgba(198, 163, 107, 0.3);
-          border-radius: 0.5rem;
-          padding: 0.875rem 1rem;
-          color: #FFF9F0;
-          font-family: 'Poppins', sans-serif;
-          font-size: 0.95rem;
-          transition: all 0.3s ease;
-        }
-        .rsvp-input::placeholder { color: rgba(255, 249, 240, 0.35); }
-        .rsvp-input:focus {
-          outline: none;
-          border-color: rgba(198, 163, 107, 0.7);
-          background: rgba(255, 249, 240, 0.12);
-        }
-        .rsvp-choice {
-          padding: 0.75rem 0.5rem;
-          border-radius: 0.5rem;
-          border: 1px solid rgba(198, 163, 107, 0.3);
-          background: rgba(255, 249, 240, 0.05);
-          color: rgba(255, 249, 240, 0.7);
-          font-family: 'Poppins', sans-serif;
-          font-size: 0.8rem;
-          letter-spacing: 0.1em;
-          transition: all 0.3s ease;
-        }
-        .rsvp-choice-active {
-          border-color: #C6A36B;
-          background: rgba(198, 163, 107, 0.2);
-          color: #FFF9F0;
-        }
-        .rsvp-stepper {
-          width: 44px; height: 44px;
-          border-radius: 50%;
-          border: 1px solid rgba(198, 163, 107, 0.4);
-          background: rgba(198, 163, 107, 0.1);
-          color: #C6A36B;
-          font-size: 1.5rem;
-          display: flex; align-items: center; justify-content: center;
-          transition: all 0.3s ease;
-        }
-        .rsvp-stepper:hover {
-          background: rgba(198, 163, 107, 0.25);
-        }
-      `}</style>
     </section>
-  );
-}
-
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <label className="block font-sans text-xs tracking-[0.25em] uppercase text-gold-300 mb-2">
-        {label}
-      </label>
-      {children}
-    </div>
   );
 }
