@@ -83,7 +83,7 @@ export function EnvelopeOpening({ onOpen }: { onOpen: () => void }) {
               <span className="h-px w-8 sm:w-12 bg-gold-400/50" />
 
               <span className="font-sans text-6xl sm:text-sm md:text-3xl tracking-[0.2em] uppercase drop-shadow-lg max-w-[75vw] break-words">
-                {bride.name} &amp; {groom.name}
+                {groom.name} &amp; {bride.name}
               </span>
 
               <span className="h-px w-8 sm:w-12 bg-gold-400/50" />
@@ -242,7 +242,7 @@ function Envelope3D({ phase }: { phase: Phase }) {
         <div className="h-full flex items-center justify-center p-3 sm:p-4">
           <div className="text-center w-full">
             <div className="font-script text-3xl sm:text-4xl md:text-5xl text-burgundy leading-tight break-words">
-              {weddingConfig.bride.name} &amp; {weddingConfig.groom.name}
+              {weddingConfig.groom.name} &amp; {weddingConfig.bride.name}
             </div>
 
             <div className="text-gold-500 text-[10px] sm:text-xs tracking-[0.2em] sm:tracking-[0.3em] mt-2 font-sans">
@@ -344,16 +344,18 @@ function InvitationCard() {
         Together with their families
       </p>
 
+      {/* Groom First */}
       <div className="font-script text-5xl sm:text-6xl md:text-7xl text-burgundy leading-tight break-words">
-        {weddingConfig.bride.name}
+        {weddingConfig.groom.name}
       </div>
 
       <div className="font-display text-3xl sm:text-4xl text-gold-400 my-2">
         &amp;
       </div>
 
+      {/* Bride Second */}
       <div className="font-script text-5xl sm:text-6xl md:text-7xl text-burgundy leading-tight break-words">
-        {weddingConfig.groom.name}
+        {weddingConfig.bride.name}
       </div>
 
       <div className="flex items-center justify-center gap-2 sm:gap-3 my-5 text-gold-400">
