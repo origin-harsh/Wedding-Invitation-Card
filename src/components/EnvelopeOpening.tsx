@@ -241,7 +241,7 @@ function Envelope3D({ phase }: { phase: Phase }) {
       >
         <div className="h-full flex items-center justify-center p-3 sm:p-4">
           <div className="text-center w-full">
-            <div className="font-script text-3xl sm:text-4xl md:text-5xl text-burgundy leading-tight break-words">
+            <div className="font-script text-1xl sm:text-1xl md:text-5xl text-burgundy leading-tight break-words">
               {weddingConfig.groom.name} &amp; {weddingConfig.bride.name}
             </div>
 
