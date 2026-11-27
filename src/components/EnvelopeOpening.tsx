@@ -82,7 +82,7 @@ export function EnvelopeOpening({ onOpen }: { onOpen: () => void }) {
             <div className="flex items-center justify-center gap-3 text-gold-400 mt-3">
               <span className="h-px w-8 sm:w-12 bg-gold-400/50" />
 
-              <span className="font-sans text-6xl sm:text-sm md:text-3xl tracking-[0.2em] uppercase drop-shadow-lg max-w-[75vw] break-words">
+              <span className="font-sans text-sm sm:text-base md:text-lg tracking-[0.18em] uppercase drop-shadow-lg max-w-[75vw] break-words leading-relaxed">
                 {groom.name} &amp; {bride.name}
               </span>
 
@@ -185,7 +185,7 @@ export function EnvelopeOpening({ onOpen }: { onOpen: () => void }) {
           <AnimatePresence>
             {phase === 'revealing' && (
               <motion.div
-                className="absolute z-40 max-w-[92vw] max-h-[88dvh] overflow-y-auto"
+                className="absolute inset-0 z-40 flex items-center justify-center px-4 py-6"
                 initial={{ scale: 0.7, opacity: 0, rotateX: -90 }}
                 animate={{ scale: 1, opacity: 1, rotateX: 0 }}
                 transition={{
@@ -241,7 +241,7 @@ function Envelope3D({ phase }: { phase: Phase }) {
       >
         <div className="h-full flex items-center justify-center p-3 sm:p-4">
           <div className="text-center w-full">
-            <div className="font-script text-1xl sm:text-1xl md:text-5xl text-burgundy leading-tight break-words">
+            <div className="font-script text-xs sm:text-sm md:text-5xl text-burgundy leading-tight break-words">
               {weddingConfig.groom.name} &amp; {weddingConfig.bride.name}
             </div>
 
@@ -333,7 +333,7 @@ function WaxSeal({ initials }: { initials: string }) {
 function InvitationCard() {
   return (
     <div
-      className="w-[min(88vw,400px)] p-6 sm:p-8 rounded-sm text-center"
+      className="w-[min(88vw,400px)] max-h-[82dvh] overflow-y-auto p-5 sm:p-8 rounded-sm text-center"
       style={{
         background: 'linear-gradient(180deg, #FFFDF8 0%, #FDF3E5 100%)',
         boxShadow:
