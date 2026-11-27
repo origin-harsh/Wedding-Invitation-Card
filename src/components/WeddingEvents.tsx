@@ -203,7 +203,7 @@ function EventBlock({
 }
 
 // ======================================
-// PREMIUM EVENT ILLUSTRATIONS
+// PREMIUM EVENT ILLUSTRATIONSs
 // ======================================
 
 function EventIllustration({
