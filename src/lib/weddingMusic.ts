@@ -5,7 +5,7 @@ export class WeddingMusic {
   private volume = 0.5;
 
   constructor() {
-    this.audio = new Audio('/music/chandni.mp3');
+    this.audio = new Audio('/music/rang.mp3');
     this.audio.loop = true;
     this.audio.volume = this.volume;
     this.audio.preload = 'auto';
